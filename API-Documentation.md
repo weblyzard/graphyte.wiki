@@ -22,20 +22,20 @@
 
 ### 3. Control
 
-[graph.clear](Graph#graph_clear)  
-[graph.data](Graph#graph_data)  
-[graph.debug](Graph#graph_debug)  
-[graph.eventHandler](Graph#graph_eventHandler)  
-[graph.freeze](Graph#graph_freeze)  
-[graph.height](Graph#graph_height)  
-[graph.import](Graph#graph_import)  
-[graph.on](Graph#graph_on)  
-[graph.reduce](Graph#graph_reduce)  
-[graph.root](Graph#graph_root)  
-[graph.select](Graph#graph_select)  
-[graph.start](Graph#graph_start)  
-[graph.stop](Graph#graph_stop)  
-[graph.width](Graph#graph_width)  
+[graph.clear](Control#graph_clear)  
+[graph.data](Control#graph_data)  
+[graph.debug](Control#graph_debug)  
+[graph.eventHandler](Control#graph_eventHandler)  
+[graph.freeze](Control#graph_freeze)  
+[graph.height](Control#graph_height)  
+[graph.import](Control#graph_import)  
+[graph.on](Control#graph_on)  
+[graph.reduce](Control#graph_reduce)  
+[graph.root](Control#graph_root)  
+[graph.select](Control#graph_select)  
+[graph.start](Control#graph_start)  
+[graph.stop](Control#graph_stop)  
+[graph.width](Control#graph_width)  
 
 ### 4. Information
 
