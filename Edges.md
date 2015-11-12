@@ -1,5 +1,3 @@
-# Edges
-
 An edge connects two vertices with each other and is defined by a light-weight object with arbitrary and optional properties. 
 
 <a href='#graph_connect' name='graph_connect'>#</a> graph.**connect**(vertex1, vertex2)
