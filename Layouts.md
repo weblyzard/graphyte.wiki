@@ -1,5 +1,3 @@
-# Layouts
-
 <a href='#graph_layout' id='graph_layout'>#</a> graph.**layout**(_[layout]_)
 
 Adds one or more layouts to the graph. Without the argument, this method returns the array of layouts already added to the graph.
