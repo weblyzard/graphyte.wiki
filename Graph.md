@@ -1,5 +1,3 @@
-# Control
-
 <a href='#graph_clear' name='graph_clear'>#</a> graph.**clear**()
 
 Removes all vertices and their edges from the graph and stops any running layout.
