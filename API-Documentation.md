@@ -1,5 +1,3 @@
-# API Documentation
-
 ## Methods
 
 ### 1. Vertices
