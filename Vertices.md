@@ -1,5 +1,3 @@
-# Vertices
-
 Adding a vertex to the graph is straightforward:
 
 <a href='#graph_add' name='graph_add'>#</a> graph.**add**(vertex)
