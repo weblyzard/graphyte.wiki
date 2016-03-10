@@ -1,32 +1,73 @@
 <a href='#graph_layout' id='graph_layout'>#</a> graph.**layout**(_[layout]_)
 
-Adds one or more layouts to the graph. Without the argument, this method returns the array of layouts already added to the graph.
+Provides means to register and access layouts currently available for the graph.
+
+Without the argument, the collection of all available layouts is returned – the defaults are:
 
 ```javascript
-» myLayout = require('myLayout');
-» graph.layout(myLayout);
 » graph.layout();
-["My first layout"]
+{
+  collision: "Graphyte Collision Detection Layout (disabled)",
+  force: "Graphyte/D3 Force-Directed Layout",
+  labels: ""Graphyte Collision Labels Layout",
+  satellites: "Graphyte Satellites Layout (disabled)",
+  zoom: "Graphyte Zoom Layout"
+}
 ```
+
+Using a string as single argument the method returns the layout registered with that name:
+
+```javascript
+» graph.layout('force');
+"Graphyte/D3 Force-Directed Layout"
+```
+
+In these cases `graph.layout()` just acts as a shortcut for `layout.get()`.
 
 In its most simple (and probably most useless) form a layout is created by calling the factory method in `layouts/abstract.js`:
 
 ```javascript
-var makeLayout = require('layouts/abstract');
+var layout = require('layouts/abstract');
 
-module.exports = function() {
-
-  var myLayout = function(config) {
-    // Add configuration code for this layout here.
-    return myLayout;
-  };
-
-  myLayout.toString = function() {
-    return 'My first layout';
-  };
-
-  return makeLayout(myLayout);
+var myLayout = function(config) {
+  // Add configuration code for this layout here.
+  return myLayout;
 };
+
+myLayout.toString = function() {
+  return 'My first layout';
+};
+
+layout(myLayout);
+```
+
+Then, using a string and a factory function as arguments, a new layout can be registered with our method:
+
+```javascript
+» graph.layout('myLayout', myLayout);
+"My first layout"
+```
+
+The same can be achieved using the `layout.set()` method.
+
+<a href='#layout_enabled' id='layout_enabled'>#</a> layout.**enabled**()
+
+To add a layout to the queue of processed layouts (i.e. running an internal refresh method periodically) it needs to be enabled first:
+
+```javascript
+» var layout = graph.layout('myLayout');
+» console.log(layout);
+"My first layout (disabled)"
+» layout.enabled(true);
+» console.log(layout);
+"My first layout"
+```
+
+Besides the state of a layout being visible in the output of its `toString()` method (as seen above) this method can be used for boolean testing:
+
+```javascript
+» layout.enabled();
+true
 ```
 
 <a href='#layout_alpha' id='layout_alpha'>#</a> layout.**alpha**(vertex)
@@ -70,10 +111,6 @@ myLayout.bbox = function(vertex) {
 
 This method is automatically added by the layout factory method in `layouts/abstract.js` and always returns the reference to the current graph. This can be used to access the graph’s properties, e.g. vertices and edges, size etc.
 
-<a href='#layout_refresh' id='layout_refresh'>#</a> layout.**refresh**()
-
-The corresponding graph calls this method in each layout from within its own `refresh()` method, triggered by a timer. _Note:_ This method might be removed in a future version to encourage asynchronous refreshing from within the layout itself, independent from the core.
-
 <a href='#layout_start' id='layout_start'>#</a> layout.**start**()
 
 This method is called by the graph for each layout from within its own `start()` method.
@@ -82,21 +119,25 @@ This method is called by the graph for each layout from within its own `start()`
 
 This method is called by the graph for each layout from within its own `stop()` method.
 
-<a href='#layout_add' id='layout_add'>#</a> layout.**add**(layout, graph)
-
-Add one or more layouts (as array) to a graph.
-
 <a href='#layout_size' id='layout_size'>#</a> layout.**size**(layout, graph)
 
 Getter method for the current width and height of the layout. Use [`graph.size()`](Control#graph_size) for setting these values for all layouts.
 
-<a href='#layout_collection' id='layout_collection'>#</a> layout.**collection**()
+<a href='#layout_get' id='layout_get'>#</a> layout.**get**(_[layoutName]_)
 
-Returns the array of layouts added so far.
+_Please refer to the description of the `graph.layout()` method above._
+
+<a href='#layout_set' id='layout_set'>#</a> layout.**set**(layoutName, layoutFactory)
+
+_Please refer to the description of the `graph.layout()` method above._
 
 <a href='#layout_stop' id='layout_stop'>#</a> layout.**stop**()
 
 This method is called by the graph for each layout from within its own `stop()` method.
+
+<a href='#layout_queue' id='layout_queue'>#</a> layout.**queue**()
+
+Returns the array of currently enabled layouts.
 
 <a href='#layout_toString' id='layout_toString'>#</a> layout.**toString**()
 

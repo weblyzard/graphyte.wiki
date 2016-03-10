@@ -54,12 +54,13 @@
 ### 5. Layouts
 
 [graph.layout](Layouts#graph_layout)
-[layout.add](Layouts#layout_add)
 [layout.alpha](Layouts#layout_alpha)
 [layout.bbox](Layouts#layout_bbox)
 [layout.collection](Layout#layout_collection)
+[layout.get](Layouts#layout_get)
 [layout.graph](Layouts#layout_graph)
-[layout.refresh](Layouts#layout_refresh)
+[layout.set](Layouts#layout_set)
+[layout.queue](Layouts#layout_queue)
 [layout.start](Layouts#layout_start)
 [layout.stop](Layouts#layout_stop)
 [layout.toString](Layouts#layout_toString)
