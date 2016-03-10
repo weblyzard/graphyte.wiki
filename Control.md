@@ -4,9 +4,9 @@ Removes all vertices and their edges from the graph and stops any running layout
 
 <a href='#graph_root' name='graph_root'>#</a> graph.**root**(_[vertex]_)
 
-Setter and getter method for the root vertex. 
+Setter and getter method for the root vertex.
 
-Without the optional argument this method defines a vertex as root of the graph. 
+Without the optional argument this method defines a vertex as root of the graph.
 
 If the vertex specification defines a vertex already defined in the graph, it will become the new root vertex. Otherwise, the vertex is added to the graph.
 
@@ -31,15 +31,11 @@ Removes vertices from the graph according to their all-degree.
 » graph.reduce(1);
 // Removes all singleton vertices or vertices connected with less than 4 other vertices
 » graph.reduce(3);
-``` 
+```
 
-<a href='#graph_width' name='graph_width'>#</a> graph.**width**(_[width]_)
+<a href='#graph_size' name='graph_size'>#</a> graph.**size**(_[[width, height]]_)
 
-This method either returns the graph’s current width or updates it with a new value.
-
-<a href='#graph_height' name='graph_height'>#</a> graph.**height**(_[height]_)
-
-This method either returns the graph’s current height or updates it with a new value.
+This method either returns the graph’s current width and height as array or updates it with new values, similar to D3’s `force.size()` method.
 
 <a href='#graph_center' name='graph_center'>#</a> graph.**center**()
 

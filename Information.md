@@ -63,7 +63,7 @@ Use this method to get the number of vertices contained in the graph. (A shortcu
 Returns the x and y coordinates of the graph’s center position.
 
 ```javascript
-» graph.width(800).height(600);
+» graph.size([800, 600]);
 » console.log(graph.center());
 {x: 400, y: 300}
 ```

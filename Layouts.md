@@ -15,7 +15,7 @@ In its most simple (and probably most useless) form a layout is created by calli
 var makeLayout = require('layouts/abstract');
 
 module.exports = function() {
-  
+
   var myLayout = function(config) {
     // Add configuration code for this layout here.
     return myLayout;
@@ -31,7 +31,7 @@ module.exports = function() {
 
 <a href='#layout_alpha' id='layout_alpha'>#</a> layout.**alpha**(vertex)
 
-This method is called by the graph for each layout from within its own `alpha()` method to calculate the overall “heat” of the whole graph. 
+This method is called by the graph for each layout from within its own `alpha()` method to calculate the overall “heat” of the whole graph.
 
 If your layout has no influence on the graph’s global motion you either just will not want to override this method at all, or you can simply return 0.
 
@@ -85,6 +85,10 @@ This method is called by the graph for each layout from within its own `stop()` 
 <a href='#layout_add' id='layout_add'>#</a> layout.**add**(layout, graph)
 
 Add one or more layouts (as array) to a graph.
+
+<a href='#layout_size' id='layout_size'>#</a> layout.**size**(layout, graph)
+
+Getter method for the current width and height of the layout. Use [`graph.size()`](Control#graph_size) for setting these values for all layouts.
 
 <a href='#layout_collection' id='layout_collection'>#</a> layout.**collection**()
 
