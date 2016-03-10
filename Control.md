@@ -1,6 +1,19 @@
 <a href='#graph_clear' name='graph_clear'>#</a> graph.**clear**()
 
-Removes all vertices and their edges from the graph and stops any running layout.
+Removes all vertices and their edges from the graph. Please note that the graph needs to be restarted to update their corresponding DOM elements:
+
+```javascript
+» graph.count();
+4
+» graph.clear();
+» graph.count();
+0
+» d3.selectAll('.vertex')[0].length;
+4
+» graph.start();
+» d3.selectAll('.vertex')[0].length;
+0
+```
 
 <a href='#graph_root' name='graph_root'>#</a> graph.**root**(_[vertex]_)
 
