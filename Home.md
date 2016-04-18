@@ -2,4 +2,4 @@ _Graphyte_ is a JavaScript based graph visualization library built with emphasis
 
 ## Resources
 
-* [API Documentation](./API-Documentation.md)
+* [API Documentation](API-Documentation)
