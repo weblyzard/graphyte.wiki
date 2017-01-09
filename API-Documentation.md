@@ -58,7 +58,7 @@
 [layout.add](Layouts#layout_add)  
 [layout.alpha](Layouts#layout_alpha)  
 [layout.bbox](Layouts#layout_bbox)  
-[layout.collection](Layout#layout_collection)  
+[layout.collection](Layouts#layout_collection)  
 [layout.graph](Layouts#layout_graph)  
 [layout.refresh](Layouts#layout_refresh)  
 [layout.start](Layouts#layout_start)  
